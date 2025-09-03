@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Invitación Especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4d6d;
+            transform: rotate(45deg);
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4d6d;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.7; }
+            50% { transform: rotate(45deg) translateY(-30px); opacity: 1; }
+        }
+        
+        /* Contenido principal */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .invitation-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 90%;
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            animation: cardAppear 1s forwards;
+        }
+        
+        @keyframes cardAppear {
+            to { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 117, 140, 0.3);
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .highlight {
+            color: #ff7eb3;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            gap: 10px;
+        }
+        
+        .location i {
+            color: #ff7eb3;
+            font-size: 1.5rem;
+        }
+        
+        .date-time {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .date, .time {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 150px;
+        }
+        
+        .date i, .time i {
+            font-size: 2rem;
+            color: #ff7eb3;
+            margin-bottom: 0.5rem;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+        }
+        
+        .btn-no {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-yes:hover {
+            background: linear-gradient(45deg, #ff7eb3, #ff758c);
+        }
+        
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        /* Efectos especiales */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .response-message {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            animation: fadeIn 1s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .romantic-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-top: 1.5rem;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .final-message {
+            font-size: 2rem;
+            margin: 2rem 0;
+            color: #ff7eb3;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Animación del botón "No" */
+        .runaway {
+            transition: all 0.5s ease;
+        }
+        
+        /* Efecto de luz */
+        .glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,126,179,0.5) 0%, rgba(255,126,179,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .glow-1 {
+            top: -50px;
+            right: -50px;
+        }
+        
+        .glow-2 {
+            bottom: -50px;
+            left: -50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .invitation-card {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .date-time {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondos decorativos -->
+    <div class="hearts" id="heartsContainer"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    
+    <div class="container">
+        <div class="invitation-card">
+            <h1>Una Invitación Especial</h1>
+            
+            <div class="message">
+                <p>Querida <span class="highlight" id="namePlaceholder">Eudy linda</span>,</p>
+                <p>Desde que entraste en mi vida, no dejo de pensar en ti y lo que hemos vivido juntos, no quiero estar peleado contigo, disculpa por noser cariñoso hoy, ayer se que no fue tu intención ni sabes todos los problemas que tengo, pero me senti solo en la tarde. Aunque hablamos en la noche esta awitado disculpa, cuando me pongo asi se que no me entiendes, disculpame por eso.</p>
+<p>Con la intención de que sientas algo del poco amor que puedes ver que te doy te invito a salir este domingo a Mc Donalds y más juntos tu y yo</p>
+                <p>Te invito a una cita bonita en:</p>
+            </div>
+            
+            <div class="location">
+                <i>📍</i>
+                <span class="highlight">Espero que no pase nada y Pedro nos lleve y traiga</span>
+            </div>
+            
+            <div class="date-time">
+                <div class="date">
+                    <i>📅</i>
+                    <span>Domingo 17 de Agosto, o cuando tu coranzocito te lo indique</span>
+                </div>
+                <div class="time">
+                    <i>⏰</i>
+                    <span>tu tiempo</span>
+                </div>
+            </div>
+            
+            <div class="message">
+                <p>Estarán mis chistes malos y sin gracia, mi poderoso cariño por ti que solo con estar contigo todas mis molestias contigo desaparecen para disfrutar juntos.</p>
+                <p>¿Te gustaría acompañarme?</p>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-yes" id="btnYes">¡Claro que sí!</button>
+                <button class="btn btn-no runaway" id="btnNo">fkiu cesita fkiu y muere</button>
+            </div>
+        </div>
+        
+        <div id="response" class="hidden">
+            <div class="final-message">¡Gracias eudy, lo aprecio mucho!</div>
+            
+            <div class="response-message">
+                <p>Estoy muy emocionado por nuestra cita. Va a ser un bonito día.</p>
+                <p>Te recogeré cuando decidas, que no sea tan tarde pls. Prepárate pq nothing be you this holiday fifty five fa fa fasen.</p>
+                
+                <div class="romantic-text">
+                    <p>"A pesar de que quizas no tuvimos el mejor comienzo y nuestro futuro juntos sea incierto quiero estar contigo"</p>
+                    <p>- Cesar Dao - 2025</p>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Con todo mi cariño y amor,</p>
+                <p class="highlight">Tu Cesar</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="confetti" id="confetti"></div>
+
+    <script>
+        // Generar corazones flotantes
+        const heartsContainer = document.getElementById('heartsContainer');
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.top = `${Math.random() * 100}%`;
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.width = `${10 + Math.random() * 20}px`;
+            heart.style.height = heart.style.width;
+            heart.style.opacity = 0.3 + Math.random() * 0.7;
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Animación del botón "No"
+        const btnNo = document.getElementById('btnNo');
+        btnNo.addEventListener('mouseover', function() {
+            this.classList.add('runaway');
+            const card = this.closest('.invitation-card');
+            const cardRect = card.getBoundingClientRect();
+            
+            // Calcular nueva posición aleatoria dentro de la tarjeta
+            const maxX = cardRect.width - this.offsetWidth - 20;
+            const maxY = cardRect.height - this.offsetHeight - 20;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            this.style.position = 'absolute';
+            this.style.left = `${newX}px`;
+            this.style.top = `${newY}px`;
+        });
+        
+        // Efecto al hacer clic en "Sí"
+        const btnYes = document.getElementById('btnYes');
+        const responseDiv = document.getElementById('response');
+        const invitationCard = document.querySelector('.invitation-card');
+        const confetti = document.getElementById('confetti');
+        
+        btnYes.addEventListener('click', function() {
+            // Crear confeti
+            createConfetti();
+            
+            // Ocultar tarjeta y mostrar respuesta
+            setTimeout(() => {
+                invitationCard.classList.add('hidden');
+                responseDiv.classList.remove('hidden');
+            }, 1500);
+        });
+        
+        // Función para crear efecto de confeti
+        function createConfetti() {
+            confetti.style.display = 'block';
+            
+            for (let i = 0; i < 150; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('confetti-dot');
+                
+                // Posición y colores aleatorios
+                dot.style.left = `${Math.random() * 100}%`;
+                dot.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 65%)`;
+                
+                // Tamaño y animación
+                const size = 5 + Math.random() * 10;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                
+                // Animación
+                dot.style.animation = `confetti-fall ${3 + Math.random() * 5}s linear forwards`;
+                
+                confetti.appendChild(dot);
+                
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    dot.remove();
+                }, 8000);
+            }
+            
+            // Agregar estilo de animación dinámicamente
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes confetti-fall {
+                    0% {
+                        transform: translateY(-20px) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(${720 + Math.random() * 360}deg);
+                        opacity: 0;
+                    }
+                }
+                
+                .confetti-dot {
+                    position: absolute;
+                    top: 0;
+                    border-radius: 50%;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Personalizar con el nombre de la pareja
+        window.addEventListener('DOMContentLoaded', function() {
+            const namePlaceholder = document.getElementById('namePlaceholder');
+            const name = prompt("Si no piensas que tengamos algun futuro juntos no continues en la página, porfavor no entres solo por curiosidad:", "Eudy linda y bella");
+            if (name && name.trim() !== "") {
+                namePlaceholder.textContent = name;
+            }
+        });
+    </script>
+</body>
+</html>
